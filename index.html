@@ -372,7 +372,8 @@ h1{font-size:20px;font-weight:500;margin-bottom:.35rem}
 <script>
 // ── VERSÃO ───────────────────────────────────────────────────────────
 // Atualize aqui ao gerar nova versão
-const VERSION = '2.20';
+const VERSION = '2.21';
+const VERSION_DATA = '03/12/2026 10:43 BRT'; // v2.21 — data e hora da versão (BRT), atualizar a cada entrega junto com VERSION
 
 // ── CONSTANTES ───────────────────────────────────────────────────────
 const ANO_ATUAL  = new Date().getFullYear();
@@ -1410,7 +1411,7 @@ function montarTextoParams(){
     return el.value===''?'—':el.value;
   };
   const L=[];
-  L.push('SIMULADOR DE APOSENTADORIA v'+VERSION+' — parâmetros em '+dataHoje);
+  L.push('SIMULADOR DE APOSENTADORIA v'+VERSION+' ('+VERSION_DATA+') — parâmetros em '+dataHoje); // v2.21
   L.push('');
 
   // resultados atuais
@@ -1462,7 +1463,7 @@ function montarTextoParams(){
   ALL_IDS.forEach(id=>{ const el=document.getElementById(id); if(el) vals[id]=CHECK_IDS.includes(id)?el.checked:el.value; });
   const evsRaw=evs.map((e,i)=>({slot:i+1,tipo:e.tipo,val:e.val,desc:e.desc,dur:e.dur,'data-mes':e['data-mes'],'data-ano':e['data-ano'],'data-fim-mes':e['data-fim-mes'],'data-fim-ano':e['data-fim-ano']})).filter(e=>e.tipo!=='vazio'); // só slots usados (slot = posição no Bloco 2)
   L.push('== JSON (para reproduzir exatamente) ==');
-  L.push(JSON.stringify({versao:VERSION,geradoEm:hoje.toISOString(),params:vals,eventos:evsRaw,patrimonioReal}));
+  L.push(JSON.stringify({versao:VERSION,versaoData:VERSION_DATA,geradoEm:hoje.toISOString(),params:vals,eventos:evsRaw,patrimonioReal}));
   return L.join('\n');
 }
 
@@ -1498,7 +1499,7 @@ calc();
 carregarEventos();
 carregarPatrimonioReal();
 calc();
-document.getElementById('app-version').textContent='v'+VERSION;
+document.getElementById('app-version').textContent='v'+VERSION+' · '+VERSION_DATA; // v2.21 — mostra data/hora da versão
 </script>
 </body>
 </html>
